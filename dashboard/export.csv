@@ -1,0 +1,7 @@
+﻿invoice_date;supplier;supplier_vat_id;invoice_number;document_type;currency;net;vat;gross;vat_rates;iban;status;reviewed_note;received_at;id
+2026-11-01;Dublin Cloud Services Ltd;IE6388047V;DCS-2026-11-004;invoice;EUR;480,00;0,00;480,00;0%;;posted;;2026-11-27T15:47:11.838Z;b0e92b9b-4fe4-4467-8f12-5538399a04c0
+2026-11-04;Bürobedarf Schmidt GmbH;DE136695976;2026-4417;invoice;EUR;397,95;75,61;473,56;19%;DE89370400440532013000;posted;;2026-11-27T15:47:11.837Z;f2a699ff-7743-4647-8f88-e07414ecff56
+2026-11-08;Bürobedarf Schmidt GmbH;DE136695976;2026-4417;credit_note;EUR;-397,95;-75,61;-473,56;19%;;posted;;2026-11-27T15:47:11.839Z;3612bb27-b763-4853-96d2-e1c77107954a
+2026-11-12;Weber Logistik GmbH;DE136695976;WL-2026-0881;invoice;EUR;1234,56;234,57;1469,13;19%;;posted;;2026-11-27T15:47:11.838Z;98e0c22b-6f61-448b-bbf1-7b6646605c9d
+2026-11-18;Gasthaus Zur Linde;DE136695976;R-99812;invoice;EUR;120,00;12,72;132,72;7% 19%;;posted;;2026-11-27T15:47:11.838Z;899c3fcc-10ce-4b75-b5c9-50280c196681
+2026-11-20;Kleinteile Meyer e.K.;DE136695976;KM-7781;invoice;EUR;105,33;20,02;125,35;19%;;posted;;2026-11-27T15:47:11.838Z;433a8887-bc44-483a-8148-fccec73d7021

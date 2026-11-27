@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Invoice Guard dashboard | Agent Foundry</title>
+<meta name="description" content="Invoice Guard: operations, review queue, integrations and settings on one screen.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<noscript><div class="noscript"><h1>Invoice Guard</h1><p>This dashboard needs JavaScript to load the invoices and settings.</p></div></noscript>
+
+<div class="shell">
+  <header class="bar">
+    <a class="brand" href="https://agentfoundry.studio/" aria-label="Agent Foundry">
+      <svg class="afmark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="band" d="M10 34 a22 22 0 0 1 44 0"/><rect class="ear" x="4" y="31" width="11" height="17" rx="5.5"/><rect class="ear" x="49" y="31" width="11" height="17" rx="5.5"/><rect class="head" x="18" y="30" width="28" height="21" rx="8"/><rect class="visor" x="24" y="36" width="16" height="8" rx="4"/></svg>
+      <span>Agent <em>Foundry</em></span>
+    </a>
+    <div class="product"><h1>Invoice Guard</h1><span class="mode" id="mode">Loading</span></div>
+    <div class="actions">
+      <button class="btn" id="reset" type="button">Reset demo</button>
+      <a class="btn" id="export" href="api/export.csv" download>Export CSV</a>
+      <button class="btn primary" id="add" type="button">Add invoice</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <main class="stack" id="main">
+      <section class="panel" aria-labelledby="pipe-h">
+        <h2 class="sr" id="pipe-h">Where every invoice went</h2>
+        <div class="pipe" id="pipe"></div>
+      </section>
+
+      <div class="split">
+        <section class="panel" aria-labelledby="q-h">
+          <div class="panel-head"><h2 id="q-h">Waiting for you</h2><p id="q-sub"></p></div>
+          <ul class="queue" id="queue"></ul>
+        </section>
+        <section class="panel" aria-labelledby="log-h">
+          <div class="panel-head"><h2 id="log-h">Activity</h2></div>
+          <ol class="log" id="log" reversed></ol>
+        </section>
+      </div>
+
+      <section class="panel" aria-labelledby="led-h">
+        <div class="panel-head">
+          <h2 id="led-h">All invoices</h2>
+          <div class="right">
+            <div class="filters" id="filters" role="group" aria-label="Filter by status"></div>
+            <label class="sr" for="search">Search invoices</label>
+            <input class="search" id="search" type="search" placeholder="Search supplier or number">
+          </div>
+        </div>
+        <div class="tablewrap"><table>
+          <thead><tr><th>Supplier</th><th>Number</th><th>Invoice date</th><th class="r">Total</th><th>Status</th><th>Reason</th></tr></thead>
+          <tbody id="ledger"></tbody>
+        </table></div>
+      </section>
+    </main>
+
+    <aside class="panel config" aria-label="Configuration">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" id="tab-int" aria-controls="p-int" aria-selected="true">Integrations</button>
+        <button class="tab" role="tab" id="tab-set" aria-controls="p-set" aria-selected="false" tabindex="-1">Settings</button>
+      </div>
+      <form class="tabpanel" role="tabpanel" id="p-int" aria-labelledby="tab-int" novalidate></form>
+      <form class="tabpanel" role="tabpanel" id="p-set" aria-labelledby="tab-set" hidden novalidate></form>
+    </aside>
+  </div>
+</div>
+
+<dialog id="detail" aria-labelledby="d-title"></dialog>
+<dialog id="upload" aria-labelledby="u-title"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
